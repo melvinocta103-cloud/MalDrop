@@ -1,0 +1,25 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.MAX_ETA_MINS = exports.MIN_ETA_MINS = exports.DELIVERY_TIME_PER_KM_MINS = exports.BASE_PREPARATION_TIME_MINS = exports.MAX_SERVICEABLE_RADIUS_KM = exports.DEFAULT_SEARCH_RADIUS_KM = exports.RESET_THROTTLE_LIMIT = exports.RESET_THROTTLE_TTL = exports.AUTH_THROTTLE_LIMIT = exports.AUTH_THROTTLE_TTL = exports.RESET_TOKEN_EXPIRY_HOURS = exports.DEFAULT_ESTIMATED_DELIVERY = exports.MAX_LIMIT = exports.DEFAULT_LIMIT = exports.DEFAULT_PAGE = exports.BCRYPT_ROUNDS = exports.MAX_ORDER_ITEMS = exports.MIN_CART_QUANTITY = exports.MAX_CART_QUANTITY = exports.FREE_DELIVERY_THRESHOLD = exports.DELIVERY_FEE = void 0;
+exports.DELIVERY_FEE = 500;
+exports.FREE_DELIVERY_THRESHOLD = 5000;
+exports.MAX_CART_QUANTITY = 20;
+exports.MIN_CART_QUANTITY = 1;
+exports.MAX_ORDER_ITEMS = 50;
+exports.BCRYPT_ROUNDS = 12;
+exports.DEFAULT_PAGE = 1;
+exports.DEFAULT_LIMIT = 12;
+exports.MAX_LIMIT = 48;
+exports.DEFAULT_ESTIMATED_DELIVERY = '30 minutes';
+exports.RESET_TOKEN_EXPIRY_HOURS = 1;
+exports.AUTH_THROTTLE_TTL = 15 * 60 * 1000;
+exports.AUTH_THROTTLE_LIMIT = 5;
+exports.RESET_THROTTLE_TTL = 60 * 60 * 1000;
+exports.RESET_THROTTLE_LIMIT = 3;
+exports.DEFAULT_SEARCH_RADIUS_KM = 5.0;
+exports.MAX_SERVICEABLE_RADIUS_KM = 10.0;
+exports.BASE_PREPARATION_TIME_MINS = 15;
+exports.DELIVERY_TIME_PER_KM_MINS = 5;
+exports.MIN_ETA_MINS = 20;
+exports.MAX_ETA_MINS = 60;
+//# sourceMappingURL=app.constants.js.map

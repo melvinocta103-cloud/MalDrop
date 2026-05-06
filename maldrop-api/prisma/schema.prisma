@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String    @id @default(uuid())
+  name         String
+  phone        String    @unique
+  role         Role      @default(CUSTOMER)
+  isDeleted    Boolean   @default(false)
+  refreshToken String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  otpAttempts  Int       @default(0)
+  otpCode      String?
+  otpExpiry    DateTime?
+  orders       Order[]
+
+  @@index([phone])
+}
+
+model Product {
+  id            String           @id @default(uuid())
+  name          String
+  category      String
+  price         Int
+  rating        Float            @default(0)
+  reviewCount   Int              @default(0)
+  deliveryTime  Int
+  image         String
+  description   String
+  inStock       Boolean          @default(true)
+  isPopular     Boolean          @default(false)
+  stockQuantity Int              @default(100)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+  orderItems    OrderItem[]
+  inventory     StoreInventory[]
+
+  @@index([category])
+  @@index([isPopular])
+  @@index([inStock])
+  @@index([createdAt(sort: Desc)])
+}
+
+model Category {
+  id            String   @id @default(uuid())
+  slug          String   @unique
+  label         String
+  emoji         String
+  createdAt     DateTime @default(now())
+  taxPercentage Float    @default(18)
+
+  @@index([slug])
+}
+
+model DarkStore {
+  id          String           @id @default(uuid())
+  name        String
+  address     String           @default("")
+  latitude    Float
+  longitude   Float
+  city        String           @default("Juba")
+  state       String           @default("Central Equatoria")
+  isActive    Boolean          @default(true)
+  openingTime String           @default("06:00")
+  closingTime String           @default("23:00")
+  maxRadiusKm Float            @default(5.0)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  orders      Order[]
+  inventory   StoreInventory[]
+
+  @@index([isActive])
+}
+
+model StoreInventory {
+  id            String    @id @default(uuid())
+  storeId       String
+  productId     String
+  stockQuantity Int       @default(0)
+  sellingPrice  Int?
+  isActive      Boolean   @default(true)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  product       Product   @relation(fields: [productId], references: [id])
+  store         DarkStore @relation(fields: [storeId], references: [id])
+
+  @@unique([storeId, productId])
+  @@index([storeId])
+  @@index([productId])
+}
+
+model ServiceRequest {
+  id        String   @id @default(uuid())
+  phone     String?
+  lat       Float
+  lng       Float
+  address   String?
+  createdAt DateTime @default(now())
+}
+
+model Order {
+  id            String      @id @default(uuid())
+  userId        String
+  status        OrderStatus @default(PENDING)
+  subtotal      Int
+  deliveryFee   Int
+  total         Int
+  fullName      String
+  phone         String
+  address       String
+  landmark      String
+  paymentMethod String
+  estimatedTime String      @default("30 minutes")
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  lat           Float?
+  lng           Float?
+  storeId       String?
+  taxTotal      Int         @default(0)
+  store         DarkStore?  @relation(fields: [storeId], references: [id])
+  user          User        @relation(fields: [userId], references: [id])
+  items         OrderItem[]
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt(sort: Desc)])
+}
+
+model OrderItem {
+  id        String  @id @default(uuid())
+  orderId   String
+  productId String
+  name      String
+  price     Int
+  quantity  Int
+  order     Order   @relation(fields: [orderId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+  DRIVER
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PREPARING
+  OUT_FOR_DELIVERY
+  DELIVERED
+  CANCELLED
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="6" fill="#FF5C28"/>
+  <!-- Pin shape (white) -->
+  <path d="M16 5C11.58 5 8 8.3 8 13c0 6 8 14 8 14s8-8 8-14c0-4.7-3.58-8-8-8z" fill="white"/>
+  <!-- Inner circle -->
+  <circle cx="16" cy="12" r="4" fill="#FF5C28" opacity="0.3"/>
+  <circle cx="16" cy="12" r="3" fill="#FF5C28"/>
+  <!-- M letter -->
+  <text x="16" y="14.5" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700" font-size="5" fill="white">M</text>
+</svg>
