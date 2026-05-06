@@ -38,7 +38,7 @@
 
 1. **Clone the repository:**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/melvinocta103-cloud/MalDrop.git
    cd maldrop
    ```
 
